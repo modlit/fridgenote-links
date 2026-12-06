@@ -16,3 +16,9 @@ preview ever receives the key. It reaches only the phone that opens it.
 
 If the app's signing certificate ever changes, update the fingerprints in
 `assetlinks.json` or every link will silently stop opening the app.
+
+CI (`.github/workflows/assetlinks.yml`, on push, pull request and weekly)
+runs `scripts/check_assetlinks.py`: `validate` checks the file's structure,
+fingerprint format and that `io.modlit.fridgenote` is listed; `live` checks
+the deployed file is served at https://fridge.modlit.io without a redirect, as
+`application/json`, and that `join/` and `privacy/` load.
